@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -55,69 +56,71 @@
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header>
-      <div class="headerlogo">
+      <div class="header-logo">
         <a href="/index.html">
           <img src="/images/TNF-Wood-Work-Logo.svg" alt="TNF Wood Work logo" />
         </a>
       </div>
-      <nav class="sticky-nav" id="navMenu" aria-label="Primary Navigation">
+
+      <nav class="header-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="/index.html">Home</a></li>
-          <li><a href="/past-builds.html" aria-current="page">Past Builds</a></li>
-          <li><a href="/laser-engraving.html">Laser Engraving</a></li>
+          <li><a href="/past-builds.html" aria-current="page">Our Work</a></li>
+          <li><a href="/contact.html">Let's Talk</a></li>
         </ul>
       </nav>
-      <div class="header-btn"><a href="/contact.html" class="btn-link">Start Your Project</a></div>
     </header>
 
     <main id="main">
-      <h1 class="sr-only">Gallery of Precision Woodworking Projects</h1>
-      <div class="hero-wrapper">
-        <picture>
-          <source
-            type="image/avif"
-            srcset="
-              /images/wood-backdrop@640.avif   640w,
-              /images/wood-backdrop@1024.avif 1024w,
-              /images/wood-backdrop@1600.avif 1600w,
-              /images/wood-backdrop@2000.avif 2000w
-            " />
-          <source
-            type="image/webp"
-            srcset="
-              /images/wood-backdrop@640.webp   640w,
-              /images/wood-backdrop@1024.webp 1024w,
-              /images/wood-backdrop@1600.webp 1600w,
-              /images/wood-backdrop@2000.webp 2000w
-            " />
-          <img
-            class="hero-img"
-            src="/images/wood-backdrop@1600.jpg"
-            srcset="
-              /images/wood-backdrop@640.jpg   640w,
-              /images/wood-backdrop@1024.jpg 1024w,
-              /images/wood-backdrop@1600.jpg 1600w,
-              /images/wood-backdrop@2000.jpg 2000w
-            "
-            sizes="100vw"
-            alt="Wooden backdrop"
-            decoding="async"
-            fetchpriority="high" />
-        </picture>
-        <section id="hero-section">
-          <h2>Your Stories,<br />Precision Crafted</h2>
-        </section>
-      </div>
+      <section id="hero-section">
+        <div class="hero-wrapper">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="
+                /images/wood-backdrop@640.avif   640w,
+                /images/wood-backdrop@1024.avif 1024w,
+                /images/wood-backdrop@1600.avif 1600w,
+                /images/wood-backdrop@2000.avif 2000w
+              " />
+            <source
+              type="image/webp"
+              srcset="
+                /images/wood-backdrop@640.webp   640w,
+                /images/wood-backdrop@1024.webp 1024w,
+                /images/wood-backdrop@1600.webp 1600w,
+                /images/wood-backdrop@2000.webp 2000w
+              " />
+            <img
+              class="hero-img"
+              src="/images/wood-backdrop@1600.jpg"
+              srcset="
+                /images/wood-backdrop@640.jpg   640w,
+                /images/wood-backdrop@1024.jpg 1024w,
+                /images/wood-backdrop@1600.jpg 1600w,
+                /images/wood-backdrop@2000.jpg 2000w
+              "
+              sizes="100vw"
+              alt="Wooden backdrop"
+              decoding="async"
+              fetchpriority="high" />
+          </picture>
 
-      <div class="builds-intro">
-        <p>
-          Every piece we build starts with what matters to you. We combine <strong>modern CNC</strong> and
-          <strong>laser technology</strong> with <strong>hand-finished craftsmanship</strong> to ensure your project is
-          built to your exact specs—no "close enough" and no factory made quality.
-        </p>
-        <p>We take the guesswork out of custom work so you get exactly what you envisioned.</p>
-        <p class="past-builds-helper">Click any image to see the full story.</p>
-      </div>
+          <div class="hero-caption">
+            <h1>Your Stories,<br />Precision Crafted</h1>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <p>
+            Every piece we build starts with what matters to you. We combine <strong>modern CNC</strong> and
+            <strong>laser technology</strong> with <strong>hand-finished craftsmanship</strong> to ensure your project is
+            built to your exact specs—no "close enough" and no factory made quality.
+          </p>
+          <p>We take the guesswork out of custom work so you get exactly what you envisioned.</p>
+          <p class="past-builds-helper">Click any image to see the full story.</p>
+        </div>
+      </section>
 
       <div class="build-button">
         <h2>Memorials & Honors</h2>
@@ -812,29 +815,41 @@
         <button type="button" class="btn-link close-btn">Close</button>
       </section>
 
-      <section class="build-callout">
+      <section id="final-call">
         <h2>Got a project in mind?</h2>
         <p>Big or small, practical or personal—if it's made from wood, I'll build it right.</p>
-        <a href="/contact.html" class="btn-link">Start Your Project</a>
+        <div class="final-cta-brn"><a href="/contact.html" class="btn-link">Let's Talk</a></div>
       </section>
     </main>
 
     <footer>
       <div class="footer-content">
-        <div class="footer-logo-nav">
-          <a class="footer-logo" href="/index.html">
+        <div class="footer-logo">
+          <a href="/index.html">
             <img src="/images/TNF-Wood-Work-Logo.svg" alt="TNF Wood Work Logo" />
           </a>
         </div>
+
         <nav class="footer-nav">
-          <ul>
-            <li><a href="/index.html">Home</a></li>
-            <li><a href="/past-builds.html">Past Builds</a></li>
-            <li><a href="/laser-engraving.html">Laser Engraving</a></li>
-            <li><a href="/policies.html">The TNF Standard</a></li>
-            <li><a href="/policies.html#privacy">Privacy Policy</a></li>
-          </ul>
+          <div class="footer-explore">
+            <p>Explore</p>
+            <ul>
+              <li><a href="/index.html">Home</a></li>
+              <li><a href="/past-builds.html">Our Work</a></li>
+              <li><a href="/laser-engraving.html">Laser Engraving</a></li>
+              <li><a href="/contact.html">Let's Talk</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-inform">
+            <p>Information</p>
+            <ul>
+              <li><a href="/policies.html">The TNF Standard</a></li>
+              <li><a href="/policies.html#privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
         </nav>
+
         <div class="footer-social">
           <a href="https://facebook.com/tnfwoodwork" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
             <svg
@@ -869,7 +884,9 @@
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
               class="bi bi-envelope-at-fill"
-              viewBox="0 0 16 16">
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false">
               <path
                 d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671" />
               <path
@@ -878,8 +895,9 @@
           </a>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> TNF Wood Work&trade;. Built to last. Made with grit, heart, and precision.</p>
+        <p>&copy; <span id="year"></span> TNF Wood Work&trade;</p>
       </div>
     </footer>
 
@@ -887,11 +905,13 @@
       <div class="privacy-button">
         <button id="privacy-close" type="button" aria-label="Close cookie notice">X</button>
       </div>
+
       <div class="privacy-text">
         <h2>Your Privacy Matters</h2>
         <p>We use optional Google Analytics cookies to understand how visitors use our website and improve their experience. You can accept or decline without affecting your ability to use our site.</p>
         <p>You can change your choice at any time through Cookie Preferences. Read our <a href="/policies.html#privacy">Privacy Policy</a> for more information.</p>
       </div>
+
       <div class="privacy-buttons">
         <button id="privacy-decline" class="btn-link">Decline</button>
         <button id="privacy-accept" class="btn-link">Accept Analytics</button>
