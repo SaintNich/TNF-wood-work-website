@@ -97,15 +97,6 @@ ul {
   list-style-type: none;
 }
 
-/* List Styling */
-ul li {
-  padding-left: 0.25rem;
-}
-
-ul li::before {
-  content: "🪵 ";
-}
-
 /* Buttons */
 .btn-link {
   display: flex;
@@ -181,14 +172,6 @@ header {
   gap: var(--space-3);
   justify-content: center;
   align-items: center;
-}
-
-.nav-list li {
-  padding-left: inherit;
-}
-
-.nav-list li::before {
-  content: None;
 }
 
 .nav-list li:last-child {
@@ -531,14 +514,6 @@ footer {
 
 .footer-nav p {
   font-weight: bold;
-}
-
-.footer-nav li {
-  padding-left: inherit;
-}
-
-.footer-nav li::before {
-  content: None;
 }
 
 .footer-nav li a {
