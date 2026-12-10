@@ -758,6 +758,41 @@ footer {
     cursor   : pointer;
 }
 
+/* Forms */
+.form-group {
+    display        : flex;
+    flex-direction : column;
+    max-width      : 60rem;
+    margin         : auto;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    font             : inherit;
+    margin-bottom    : var(--space-1);
+    padding          : var(--space-1);
+    color            : var(--dk-txt);
+    border           : 2px inset rgb(118, 118, 118);
+    border-radius    : var(--rad-2);
+    background-color : var(--lt-bg);
+}
+
+.form-submit {
+    display         : flex;
+    justify-content : center;
+    margin          : var(--space-2);
+}
+
+.form-submit button {
+    width   : clamp(8rem, 7rem + 4.444vw, 11rem);
+    padding : 0.75rem;
+}
+
+.contact-close {
+    text-align : center;
+}
+
 /* Remainder still needs adjustment */
 /* Build Display */
 .build-button {
@@ -778,42 +813,6 @@ footer {
 
 #engraved > p:nth-of-type(2) {
     margin-top : var(--space-1);
-}
-
-/* Forms */
-.form-group {
-    display        : flex;
-    flex-direction : column;
-}
-
-.form-group > input[type="text"],
-.form-group > input[type="email"],
-.form-group > select,
-.form-group > textarea {
-    font-family      : "Lato", sans-serif;
-    margin-bottom    : var(--space-1);
-    padding          : var(--space-1);
-    color            : var(--dk-txt);
-    border-radius    : var(--rad-2);
-    background-color : var(--lt-bg);
-}
-
-.form-group > select,
-.form-group > textarea {
-    border : 2px inset rgb(118, 118, 118);
-}
-
-.field-note {
-    font-size  : var(--fs-xs);
-    font-style : italic;
-}
-
-.form-group > .btn-link {
-    margin : var(--space-2) auto;
-}
-
-.form-submit > .btn-link {
-    margin : 0 auto var(--space-4);
 }
 
 
