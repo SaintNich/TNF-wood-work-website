@@ -2,9 +2,7 @@
 const builds = document.querySelectorAll(".build");
 const lightBox = document.querySelector(".lightbox");
 const closeBtn = document.querySelector(".close-btn");
-const ltBoxContent = document.querySelector(".lightbox-content");
 const ltBoxPicture = document.querySelector(".lightbox-picture");
-const ltBoxCaption = document.querySelector(".lightbox-caption");
 const ltBoxTitle = document.querySelector(".lightbox-title");
 const ltBoxPara = document.querySelector(".lightbox-para");
 
@@ -14,12 +12,8 @@ function openLightBox(build) {
     const captionText = build.dataset.caption;
 
     ltBoxPicture.replaceChildren(preparePicture(picture));
-
-    if (ltBoxCaption) {
-        ltBoxTitle.innerText = captionTitle || "";
-        ltBoxPara.innerText = captionText || "";
-    }
-
+    ltBoxTitle.innerText = captionTitle || "";
+    ltBoxPara.innerText = captionText || "";
     lightBox.showModal();
     lightBox.scrollTop = 0;
 }
@@ -31,7 +25,7 @@ function preparePicture(picture) {
     const pictureImage = clonedPicture.querySelector("img");
 
     pictureSources.forEach((source) => {
-        source.setAttribute("sizes", lightBoxSizes)
+        source.setAttribute("sizes", lightBoxSizes);
     });
     pictureImage.setAttribute("sizes", lightBoxSizes);
     pictureImage.setAttribute("loading", "eager");
