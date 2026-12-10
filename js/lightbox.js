@@ -21,6 +21,7 @@ function openLightBox(build) {
     }
 
     lightBox.showModal();
+    lightBox.scrollTop = 0;
 }
 
 function preparePicture(picture) {
