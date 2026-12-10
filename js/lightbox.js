@@ -8,45 +8,57 @@ const ltBoxCaption = document.querySelector(".lightbox-caption");
 const ltBoxTitle = document.querySelector(".lightbox-title");
 const ltBoxPara = document.querySelector(".lightbox-para");
 
-builds.forEach((build, index) => {
-  build.addEventListener("click", () => {
+function openLightBox(build) {
     const picture = build.querySelector("picture");
-    const captionTitle = build.getAttribute("data-title");
-    const captionText = build.getAttribute("data-caption");
-    lightBox.style.display = "flex";
-    lightBox.style.cursor = "pointer";
-    ltBoxContent.style.cursor = "default";
-    ltBoxPicture.innerHTML = "";
-    ltBoxPicture.appendChild(picture.cloneNode(true));
+    const captionTitle = build.dataset.title;
+    const captionText = build.dataset.caption;
+
+    ltBoxPicture.replaceChildren(preparePicture(picture));
 
     if (ltBoxCaption) {
-      ltBoxTitle.innerText = captionTitle || "";
-      ltBoxPara.innerText = captionText || "";
+        ltBoxTitle.innerText = captionTitle || "";
+        ltBoxPara.innerText = captionText || "";
     }
-  });
 
-  build.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      build.click();
-    };
-  });
+    lightBox.showModal();
+}
+
+function preparePicture(picture) {
+    const clonedPicture = picture.cloneNode(true);
+    const lightBoxSizes = "min(80vw, 58rem)";
+    const pictureSources = clonedPicture.querySelectorAll("source");
+    const pictureImage = clonedPicture.querySelector("img");
+
+    pictureSources.forEach((source) => {
+        source.setAttribute("sizes", lightBoxSizes)
+    });
+    pictureImage.setAttribute("sizes", lightBoxSizes);
+    pictureImage.setAttribute("loading", "eager");
+
+    return clonedPicture;
+}
+
+function closeLightBox() {
+    lightBox.close();
+}
+
+builds.forEach((build) => {
+    build.addEventListener("click", () => {
+        openLightBox(build);
+    });
+
+    build.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            build.click();
+        }
+    });
 });
 
-if (lightBox && closeBtn && ltBoxContent && ltBoxPicture) {
-  closeBtn.addEventListener("click", () => {
-    lightBox.style.display = "none";
-  });
+closeBtn.addEventListener("click", closeLightBox);
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      lightBox.style.display = "none";
-    };
-  });
-
-  lightBox.addEventListener("click", (e) => {
+lightBox.addEventListener("click", (e) => {
     if (e.target === lightBox) {
-      lightBox.style.display = "none";
-    };
-  });
-};
+        closeLightBox();
+    }
+});

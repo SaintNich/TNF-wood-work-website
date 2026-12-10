@@ -808,49 +808,51 @@ footer {
 
 /* Lightbox */
 .lightbox {
-    position         : fixed;
-    z-index          : 1001;
-    top              : 0;
-    left             : 0;
-    display          : none;
-    align-items      : center;
-    justify-content  : center;
-    width            : 100dvw;
-    height           : 100dvh;
-    margin           : initial;
-    background-color : rgba(51, 51, 51, 0.9);
-}
-
-.lightbox-content {
-    position         : relative;
-    display          : flex;
-    align-items      : center;
-    justify-content  : center;
-    max-width        : 90%;
-    max-height       : 90%;
+    overflow-y       : auto;
+    box-sizing       : border-box;
+    width            : 90%;
+    max-width        : 65rem;
+    max-height       : 90dvh;
+    margin           : auto;
     color            : var(--lt-txt);
     border-style     : groove;
     border-radius    : var(--rad-2);
     background-color : var(--dk-bg);
 }
 
-.lightbox-picture picture,
-.lightbox-picture img {
-    display : block;
+.lightbox::backdrop {
+    background-color : rgba(51, 51, 51, 0.9);
 }
 
-.lightbox-picture picture img {
-    width         : 100%;
+.lightbox-content {
+    display        : flex;
+    flex-direction : column;
+    padding        : var(--space-2);
+    gap            : var(--space-2);
+}
+
+.lightbox-picture img {
+    display       : block;
+    width         : auto;
+    max-width     : 90%;
+    height        : auto;
+    max-height    : 70dvh;
     border-radius : var(--rad-2);
-    object-fit    : contain;
+    margin-inline : auto;
 }
 
 .lightbox-caption {
-    display : none;
+    max-width : 35rem;
+    margin    : auto;
+}
+
+.lightbox-title {
+    font-size  : var(--fs-lg);
+    text-align : center;
 }
 
 .close-btn {
-    position : absolute;
+    position : fixed;
     top      : var(--space-2);
     right    : var(--space-2);
     cursor   : pointer;
