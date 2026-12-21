@@ -3,13 +3,22 @@ const DISMISSAL_EXPIRY = "cookies-dismissal-expiration";
 const consentBanner = document.getElementById("privacy-consent");
 
 let analyticsStarted = false;
+let consentReturnFocus = null;
 
 function showConsentBanner() {
     consentBanner.style.display = "block";
 }
 
 function hideConsentBanner() {
+    const focusWasInside = consentBanner.contains(document.activeElement);
     consentBanner.style.display = "none";
+
+    if (consentReturnFocus?.isConnected) {
+        consentReturnFocus.focus();
+    } else if (focusWasInside) {
+        document.getElementById("main")?.focus();
+    }
+    consentReturnFocus = null;
 }
 
 function dismissConsentBanner() {
@@ -83,7 +92,9 @@ function initializePrivacyPreferences() {
 
     if (privacyPreferencesButton) {
         privacyPreferencesButton.addEventListener("click", () => {
+            consentReturnFocus = privacyPreferencesButton;
             showConsentBanner();
+            document.getElementById("privacy-close").focus();
         });
     }
 }
@@ -105,6 +116,7 @@ function initializeConsentButtons() {
         setConsentPreference("declined");
         localStorage.removeItem(DISMISSAL_EXPIRY);
         if (analyticsStarted === true) {
+            hideConsentBanner();
             withdrawAnalyticsConsent();
         } else {
             hideConsentBanner();

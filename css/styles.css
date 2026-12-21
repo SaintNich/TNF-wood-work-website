@@ -139,6 +139,13 @@ ol {
     transform : translateY(-2px);
 }
 
+/* Keyboard focus */
+:focus-visible {
+    outline        : 2px solid #ffffff;
+    outline-offset : 2px;
+    box-shadow     : 0 0 0 6px #1a1a1a;
+}
+
 /* Skip Link */
 .skip-link {
     position : absolute;
@@ -1033,8 +1040,21 @@ footer {
 }
 
 @media (prefers-reduced-motion : reduce) {
-    .policy-page {
+    html {
         scroll-behavior : auto;
+    }
+
+    .btn-link,
+    .build,
+    .footer-social a {
+        transition : none;
+    }
+
+    .btn-link:hover,
+    .btn-link:focus,
+    .build:hover,
+    .build:focus {
+        transform : none;
     }
 }
 
