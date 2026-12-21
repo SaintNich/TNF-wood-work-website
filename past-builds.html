@@ -55,7 +55,7 @@
     </nav>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
     <section id="hero-section">
         <div class="hero-wrapper">
             <picture>
@@ -74,7 +74,7 @@
                         /images/wood-backdrop@2000.webp 2000w"
                     type="image/webp"/>
                 <img
-                    alt="Wooden backdrop"
+                    alt=""
                     class="hero-img"
                     decoding="async"
                     fetchpriority="high"
@@ -1003,12 +1003,12 @@
             </a>
         </div>
 
-        <nav class="footer-nav">
+        <nav aria-label="Footer Navigation" class="footer-nav">
             <div class="footer-explore">
                 <p>Explore</p>
                 <ul>
                     <li><a href="/index.html">Home</a></li>
-                    <li><a href="/past-builds.html">Our Work</a></li>
+                    <li><a aria-current="page" href="/past-builds.html">Our Work</a></li>
                     <li><a href="/laser-engraving.html">Laser Engraving</a></li>
                     <li><a href="/contact.html">Let's Talk</a></li>
                 </ul>
