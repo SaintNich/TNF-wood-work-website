@@ -1064,35 +1064,20 @@ footer {
     box-shadow    : var(--shadow-subtle);
 }
 
-/* Error Pages */
-.not-found-page,
-.thanks {
-    margin-top : var(--space-2);
-    text-align : center;
-}
-
 /* CTA Container */
 .cta-container {
     display         : flex;
-    justify-content : space-around;
+    flex-wrap       : wrap;
+    justify-content : center;
+    gap             : var(--space-1);
     margin          : var(--space-2) auto;
 }
 
-/* Next Steps */
-#next-steps {
-    display        : flex;
-    flex-direction : column;
-}
-
-#next-steps > ul > p {
-    font-size     : var(--fs-xs);
-    font-style    : italic;
-    margin-top    : var(--space-1);
-    margin-bottom : var(--space-1);
-}
-
-#next-steps > .signature {
-    align-self : flex-end;
+.cta-container .btn-link {
+    width       : auto;
+    min-width   : 8rem;
+    height      : auto;
+    min-height  : 2.5rem;
 }
 
 /* Screen Reader Only */
