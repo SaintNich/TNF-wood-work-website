@@ -110,7 +110,8 @@ section {
     margin : 0 auto var(--space-3);
 }
 
-ul {
+ul,
+ol {
     list-style-type : none;
 }
 
@@ -839,6 +840,90 @@ footer {
 
 .material-body {
     width : 70%;
+}
+
+/* Policies */
+.policy-body-wrapper {
+    display : flex;
+}
+
+.policy-nav {
+    position         : sticky;
+    top              : 0;
+    overflow-y       : auto;
+    align-self       : flex-start;
+    width            : 50rem;
+    height           : 100dvh;
+    padding          : var(--space-1);
+    color            : var(--lt-txt);
+    border-radius    : 0 var(--rad-2) 0 0;
+    background-color : var(--main-blue);
+    scrollbar-width  : none;
+}
+
+#policy-contents-heading {
+    font-size     : var(--fs-sm);
+    margin-bottom : 0;
+}
+
+#policy-contents-heading > button {
+    font             : inherit;
+    display          : none;
+    cursor           : pointer;
+    color            : inherit;
+    border           : none;
+    background-color : transparent;
+}
+
+.policy-nav a {
+    display         : flex;
+    text-decoration : none;
+    color           : var(--lt-txt);
+    gap             : var(--space-1);
+}
+
+.policy-nav > ol > li {
+    margin-bottom : var(--space-1);
+}
+
+.policy-section h2 {
+    font-size       : var(--fs-lg);
+    display         : flex;
+    justify-content : space-between;
+    margin-bottom   : var(--space-1);
+}
+
+.policy-item {
+    margin-bottom : var(--space-1);
+}
+
+.policy-item h3 {
+    font-size     : var(--fs-md);
+    margin-bottom : 0;
+}
+
+.policy-item p {
+    margin-bottom : var(--space-1);
+}
+
+.scroll-top {
+    font-size  : var(--fs-sm);
+    font-style : italic;
+}
+
+.scroll-top a {
+    font-weight : lighter;
+    color       : var(--dk-txt);
+}
+
+@media (width < 600px) {
+    .policy-title {
+        display : none;
+    }
+
+    #policy-contents-heading > button {
+        display : block;
+    }
 }
 
 /* Remainder still needs adjustment */
