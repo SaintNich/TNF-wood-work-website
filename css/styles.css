@@ -844,21 +844,17 @@ footer {
 
 /* Policies */
 .policy-body-wrapper {
-    display : flex;
+    display        : flex;
+    flex-direction : column;
+    max-width      : 90rem;
+    margin         : auto;
 }
 
 .policy-nav {
-    position         : sticky;
-    top              : 0;
-    overflow-y       : auto;
-    align-self       : flex-start;
-    width            : 50rem;
-    height           : 100dvh;
     padding          : var(--space-1);
     color            : var(--lt-txt);
-    border-radius    : 0 var(--rad-2) 0 0;
     background-color : var(--main-blue);
-    scrollbar-width  : none;
+    overflow-wrap    : break-word;
 }
 
 #policy-contents-heading {
@@ -882,15 +878,40 @@ footer {
     gap             : var(--space-1);
 }
 
+.policy-nav a:hover,
+.policy-nav a:focus-visible {
+    text-decoration : underline;
+}
+
+.policy-nav a:focus-visible,
+#policy-contents-heading > button:focus-visible {
+    outline        : 2px solid currentColor;
+    outline-offset : -2px;
+}
+
 .policy-nav > ol > li {
     margin-bottom : var(--space-1);
 }
 
-.policy-section h2 {
-    font-size       : var(--fs-lg);
+.policy-nav .nav-number {
+    flex : 0 0 3ch;
+}
+
+.policies {
+    min-width     : 0;
+    overflow-wrap : anywhere;
+}
+
+.policy-section-heading {
     display         : flex;
+    align-items     : baseline;
     justify-content : space-between;
-    margin-bottom   : var(--space-1);
+    gap             : var(--space-1);
+}
+
+.policy-section h2 {
+    font-size     : var(--fs-lg);
+    margin-bottom : var(--space-1);
 }
 
 .policy-item {
@@ -907,8 +928,9 @@ footer {
 }
 
 .scroll-top {
-    font-size  : var(--fs-sm);
-    font-style : italic;
+    font-size   : var(--fs-sm);
+    font-style  : italic;
+    flex-shrink : 0;
 }
 
 .scroll-top a {
@@ -916,13 +938,100 @@ footer {
     color       : var(--dk-txt);
 }
 
-@media (width < 600px) {
-    .policy-title {
+/* With JavaScript unavailable, contents remain visible in normal document flow. */
+@media (width < 37.5rem) {
+    .policy-nav {
+        margin-bottom : var(--space-2);
+    }
+
+    .policy-nav.disclosure-ready {
+        position : sticky;
+        z-index  : 3;
+        top      : 0;
+    }
+
+    .policy-nav.disclosure-ready .policy-title {
         display : none;
     }
 
-    #policy-contents-heading > button {
+    .policy-nav.disclosure-ready #policy-contents-heading > button {
+        display         : flex;
+        align-items     : center;
+        justify-content : space-between;
+        width           : 100%;
+        min-height      : 2.75rem;
+        text-align      : left;
+        gap             : var(--space-1);
+    }
+
+    .policy-nav.disclosure-ready #policy-contents-heading > button::after {
+        content       : "";
+        flex-shrink   : 0;
+        width         : 0.6em;
+        height        : 0.6em;
+        margin-right  : 0.25em;
+        border-right  : 2px solid currentColor;
+        border-bottom : 2px solid currentColor;
+        transform     : rotate(45deg);
+    }
+
+    .policy-nav.disclosure-ready #policy-contents-heading > button[aria-expanded="true"]::after {
+        transform : rotate(225deg);
+    }
+
+    .policy-nav.disclosure-ready > ol {
+        overflow-y            : auto;
+        max-height            : max(0px, min(55dvh, calc(100dvh - 2.75rem - 2 * var(--space-1))));
+        padding-top           : var(--space-1);
+        border-top            : 1px solid currentColor;
+        overscroll-behavior-y : contain;
+        scrollbar-width       : thin;
+    }
+
+    .policy-nav.disclosure-ready > ol[hidden] {
+        display : none;
+    }
+
+    .policy-nav.disclosure-ready a {
+        min-height : 2rem;
+        padding    : 0.25rem 0;
+    }
+
+    /* Leave space for the sticky disclosure when following a fragment link. */
+    .policy-page:has(.policy-nav.disclosure-ready) {
+        scroll-padding-top : calc(max(2.75rem, 1.6 * var(--fs-sm)) + 3 * var(--space-1));
+    }
+
+    /* The existing cookie notice remains above the sticky contents bar. */
+    .policy-page #privacy-consent {
+        z-index : 4;
+    }
+}
+
+@media (min-width : 37.5rem) {
+    .policy-body-wrapper {
+        flex-direction : row;
+    }
+
+    .policy-nav {
+        position         : sticky;
+        top              : 0;
+        overflow-y       : auto;
+        align-self       : flex-start;
+        width            : 50rem;
+        height           : 100dvh;
+        border-radius    : 0 var(--rad-2) 0 0;
+        scrollbar-width  : none;
+    }
+
+    .policy-nav > ol[hidden] {
         display : block;
+    }
+}
+
+@media (prefers-reduced-motion : reduce) {
+    .policy-page {
+        scroll-behavior : auto;
     }
 }
 
