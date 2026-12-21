@@ -846,8 +846,6 @@ footer {
 .policy-body-wrapper {
     display        : flex;
     flex-direction : column;
-    max-width      : 90rem;
-    margin         : auto;
 }
 
 .policy-nav {
