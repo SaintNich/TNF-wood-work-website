@@ -1047,36 +1047,10 @@ footer {
 }
 
 /* Policies */
-.standard-intro {
-    margin-top : var(--space-1);
-}
 
-#shop-policies {
-    display        : flex;
-    flex-direction : column;
-}
-
-#shop-policies > .build-button {
-    margin-bottom : var(--space-3);
-}
 
 #privacy {
     width : 100%;
-}
-
-#shop-policies > #privacy > .build-button {
-    display        : flex;
-    flex-direction : column;
-    margin-bottom  : var(--space-3);
-}
-
-#shop-policies > .build-button > h3 {
-    font-size : var(--fs-md);
-}
-
-#shop-policies > #privacy > .build-button > p {
-    font-size  : var(--fs-xs);
-    font-style : italic;
 }
 
 .material-types {
@@ -1088,20 +1062,6 @@ footer {
     border-left   : 6px solid var(--main-blue);
     border-radius : var(--rad-2);
     box-shadow    : var(--shadow-subtle);
-}
-
-.policy-text {
-    font-size   : var(--fs-sm);
-    line-height : 1.2;
-}
-
-.policy-text p {
-    margin-bottom : var(--space-1);
-}
-
-.policy-text button {
-    align-self : center;
-    height     : clamp(1.5rem, 1.115rem + 1.538vw, 2.5rem);
 }
 
 /* Error Pages */
