@@ -467,6 +467,7 @@ main {
 
 .guide-picture picture img {
     width         : 100%;
+    height        : auto;
     border-radius : var(--rad-2);
     object-fit    : contain;
 }
