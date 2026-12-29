@@ -132,13 +132,33 @@ function initializeConsentButtons() {
 
 function initializeConsentSync() {
     window.addEventListener("storage", (event) => {
-       if (event.key === CONSENT_KEY) {
-           if (event.newValue === "declined" && analyticsStarted === true) {
-               withdrawAnalyticsConsent();
-           } else if (event.newValue === "accepted") {
-               loadAnalytics();
-           }
-       }
+        if (event.storageArea !== localStorage) {
+            return;
+        }
+
+        if (event.key === CONSENT_KEY || event.key === null) {
+            const preference = getConsentPreference();
+
+            if (preference === "accepted") {
+                hideConsentBanner();
+                loadAnalytics();
+            } else if (preference === "declined") {
+                hideConsentBanner();
+                if (analyticsStarted) {
+                    withdrawAnalyticsConsent();
+                }
+            } else if (analyticsStarted) {
+                withdrawAnalyticsConsent();
+            } else if (Number.parseInt(localStorage.getItem(DISMISSAL_EXPIRY)) > Date.now()) {
+                hideConsentBanner();
+            } else {
+                showConsentBanner();
+            }
+        } else if (event.key === DISMISSAL_EXPIRY &&
+            getConsentPreference() === "unset" &&
+            Number.parseInt(localStorage.getItem(DISMISSAL_EXPIRY)) > Date.now()) {
+            hideConsentBanner();
+        }
     });
 }
 
@@ -153,6 +173,12 @@ function loadAnalytics() {
 
     analyticsStarted = true;
     window.dataLayer = window.dataLayer || [];
+    gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+    });
     gtag('js', new Date());
     gtag('config', 'G-GSK09E6DTZ');
 
