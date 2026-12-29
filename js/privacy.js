@@ -153,6 +153,12 @@ function loadAnalytics() {
 
     analyticsStarted = true;
     window.dataLayer = window.dataLayer || [];
+    gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+    });
     gtag('js', new Date());
     gtag('config', 'G-GSK09E6DTZ');
 
